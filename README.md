@@ -6,7 +6,7 @@ Local Obsidian plugin with Vault tools, agent workflows, and an integrated viewe
 
 The source is public under the MIT license. The project is free, and its maintainer intends to keep it free permanently. The Vault Assistant is a local MCP server, skills and host UI; `obsidian-plugin/` is a separate, optional Obsidian desktop companion for handing notes to Codex. The companion is installed manually and is not an Obsidian Community directory release. These components have independent versions.
 
-**Beta:** This is development software. Do not use it with your real vault or irreplaceable notes; use a separate test vault containing artificial data. Keep independent backups, particularly before enabling edits. The MIT license includes a warranty and liability disclaimer, subject to applicable law.
+This is development software. Do not use it with your real vault or irreplaceable notes; use a separate test vault containing artificial data. Keep independent backups, particularly before enabling edits. The MIT license includes a warranty and liability disclaimer, subject to applicable law.
 
 The multi-host packages are development builds for macOS, not public releases. Actual host acceptance and platform limitations are tracked in [Host compatibility](docs/host-compatibility.md). Cursor is now called Grok Build; the package's existing `cursor` identifiers remain for compatibility, but its acceptance in Grok Build is still open. A repository marketplace is an installation source, not a listing in the public OpenAI plugin directory. Local MCP submissions to that directory require OpenAI partner approval; see [publication readiness](docs/publication-readiness.md).
 

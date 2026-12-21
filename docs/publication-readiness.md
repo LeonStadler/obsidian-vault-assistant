@@ -18,4 +18,4 @@ The [official Obsidian plugin](https://github.com/obsidianmd/obsidian-skills) pr
 
 ## Verification
 
-The repository CI workflow is configured to exercise checks and isolated synthetic-vault integration tests on macOS; it has not yet been verified on GitHub. A passing run validates the tested code and packages only; it is not evidence of marketplace approval, signed distribution or acceptance in a real host.
+The repository CI workflow exercises checks and isolated synthetic-vault integration tests on macOS. A passing run validates the tested code and packages only; it is not evidence of marketplace approval, signed distribution or acceptance in a real host.

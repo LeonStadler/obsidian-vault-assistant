@@ -11,7 +11,7 @@
 ### Chores
 
 - `.github/workflows/ci.yml`: run the existing checks, package validation and synthetic-vault integration suites on macOS for pushes and pull requests.
-- `README.md`, `INSTALL.md`, and `docs/legal/privacy-policy.md`: describe the free beta, recommend a synthetic test vault, distinguish local vault access from host/provider processing, and state Apple Silicon and Intel test limits.
+- `README.md`, `INSTALL.md`, and `docs/legal/privacy-policy.md`: describe the free development software, recommend a synthetic test vault, distinguish local vault access from host/provider processing, and state Apple Silicon and Intel test limits.
 - `docs/host-compatibility.md`: record the subsequent Grok Build app and version check without claiming a plugin import or live acceptance.
 - `scripts/build-host-packages.mjs` and `scripts/check-packages.mjs`: declare and validate the portable MCP schema in generated host packages.
 - `scripts/test-multi-host.py`: exercise the packaged Claude Desktop server from an empty configuration, including its setup UI resource and an explicit connection to an isolated test vault.
