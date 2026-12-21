@@ -8,7 +8,7 @@ Für die normalen Pakete gilt: **Plugin installieren → Vault auswählen → Pf
 
 ## Pakete für macOS
 
-Wähle Apple Silicon (`arm64`) oder Intel (`x64`). Lokal erzeugte Pakete liegen unter `dist/`.
+Verwende für diese Entwicklungsfassung Apple Silicon (`arm64`). Der Build erzeugt auch Intel-Artefakte, die jedoch nicht auf Intel-Hardware abgenommen sind und für die keine Unterstützung zugesagt wird. Lokal erzeugte Pakete liegen unter `dist/`.
 
 - **ChatGPT/Codex Desktop:** OpenAI-Paket über den vom Host angebotenen lokalen Plugin-/Marketplace-Einstieg installieren. Die bestehende Plugin-Identität bleibt erhalten. Nach Installation einen neuen Chat öffnen und **Vault verbinden** wählen.
 - **Cursor:** Cursor-Paket als lokales Plugin beziehungsweise über ein passendes Marketplace installieren. Es enthält Skills, MCP und die gemeinsame MCP-App. Eine separate permanente Sidebar-Erweiterung gehört nicht zum Paket.

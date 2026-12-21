@@ -28,7 +28,7 @@ for (const architecture of ['arm64', 'x64']) {
     if(host==='cursor')variable='${CURSOR_PLUGIN_ROOT}';
     if(host==='claude-code')variable='${CLAUDE_PLUGIN_ROOT}';
     const mcp={mcpServers:{obsidianVaultFilesystem:{command:'/bin/bash',args:[`${variable}/scripts/launch-host.sh`]}}};
-    await writeFile(path.join(destination,'mcp.json'),JSON.stringify(mcp,null,2)+'\n');
+    await writeFile(path.join(destination,'mcp.json'),JSON.stringify({$schema:'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',...mcp},null,2)+'\n');
     await writeFile(path.join(destination,'.mcp.json'),JSON.stringify(mcp,null,2)+'\n');
     const minimal={name:metadata.name,version:metadata.version,description:metadata.description,author:metadata.author,skills:'./skills'};
     if(host==='openai')await cp('.codex-plugin',path.join(destination,'.codex-plugin'),{recursive:true});

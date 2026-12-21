@@ -25,6 +25,7 @@ for (const architecture of ['arm64','x64']) {
       if (overlay.version.split('+')[0] !== version || overlay.extensions?.['com.openai']?.onboardingSkill !== metadata.extensions['com.openai'].onboardingSkill) throw new Error('OpenAI compatibility manifest is inconsistent.');
     }
     const mcp = JSON.parse(await readFile(`${root}/mcp.json`,'utf8'));
+    if (mcp.$schema !== 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json') throw new Error(`Missing portable MCP schema: ${root}`);
     const argument = mcp.mcpServers.obsidianVaultFilesystem.args[0];
     if (host === 'cursor' && !argument.startsWith('${CURSOR_PLUGIN_ROOT}')) throw new Error('Cursor path placeholder is invalid.');
     if (host === 'claude-code' && !argument.startsWith('${CLAUDE_PLUGIN_ROOT}')) throw new Error('Claude Code path placeholder is invalid.');

@@ -2,7 +2,19 @@
 
 Local Obsidian plugin with Vault tools, agent workflows, and an integrated viewer and Markdown editor.
 
-Manifest version: `0.16.0`. The multi-host refactor on this branch is unreleased; version `0.18.0` is reserved until host acceptance.
+## Distribution and status
+
+The source is public under the MIT license. The project is free, and its maintainer intends to keep it free permanently. The Vault Assistant is a local MCP server, skills and host UI; `obsidian-plugin/` is a separate, optional Obsidian desktop companion for handing notes to Codex. The companion is installed manually and is not an Obsidian Community directory release. These components have independent versions.
+
+**Beta:** This is development software. Do not use it with your real vault or irreplaceable notes; use a separate test vault containing artificial data. Keep independent backups, particularly before enabling edits. The MIT license includes a warranty and liability disclaimer, subject to applicable law.
+
+The multi-host packages are development builds for macOS, not public releases. Actual host acceptance and platform limitations are tracked in [Host compatibility](docs/host-compatibility.md). Cursor is now called Grok Build; the package's existing `cursor` identifiers remain for compatibility, but its acceptance in Grok Build is still open. A repository marketplace is an installation source, not a listing in the public OpenAI plugin directory. Local MCP submissions to that directory require OpenAI partner approval; see [publication readiness](docs/publication-readiness.md).
+
+Obsidian's [official plugin](https://github.com/obsidianmd/obsidian-skills) provides format and CLI skills. It can complement this project; the CLI uses a running Obsidian app and does not enforce this assistant's configured retrieval roots, exclusions, or editing switch. Do not use it to bypass those restrictions.
+
+For help or a security report, see [SECURITY.md](SECURITY.md). Development and validation instructions are in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Development manifest version: `0.16.1`. The multi-host refactor is unreleased; version `0.18.0` remains the target after host acceptance.
 
 The existing ChatGPT/Codex desktop integration remains the reference. Cursor, Claude Desktop and Claude Code packages share the same local Vault connection. Their actual acceptance status is documented in [Host compatibility](docs/host-compatibility.md).
 
@@ -28,7 +40,7 @@ For project work, this means the agent follows the existing project folders, lin
 
 ## Privacy
 
-The filesystem MCP runs locally and enforces the configured retrieval roots and exclusions. Note content returned to Codex enters the model context and may be processed by the configured model provider. The plugin does not independently upload or index your Vault.
+The filesystem MCP runs locally and enforces the configured retrieval roots and exclusions. The plugin does not independently upload your vault to a server or create a remote index. When a host uses the MCP tools, the returned note content becomes available to that host and may enter the conversation and be sent to its configured model provider. The host and provider control their own processing and retention; local vault access does not guarantee local AI processing. See the [privacy policy](docs/legal/privacy-policy.md).
 
 ## Trademark
 
