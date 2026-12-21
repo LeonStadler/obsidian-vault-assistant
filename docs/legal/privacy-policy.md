@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** 2026-09-30
+**Last updated:** 2026-12-21
 
 This privacy policy describes the `obsidian-vault-assistant` plugin and how it handles data when you use it.
 
@@ -16,7 +16,7 @@ The plugin is designed to run locally on your machine.
 By default, it:
 
 - reads only the vault directories you configure
-- does not intentionally send vault content to third parties
+- does not independently upload vault content to a separate plugin-operated server
 - does not store your vault content in a remote database
 
 ## 3. Data that may be processed
@@ -32,7 +32,7 @@ Depending on how you use the plugin, it may process:
 
 ## 4. External services
 
-When used in Codex, Vault content returned by MCP tools becomes part of the conversation and may be processed by the configured model provider under the host and provider privacy policies. Local filesystem access does not imply local model processing. The plugin does not independently upload Vault files or create a remote Vault database. Other connected services process the data you send under their own terms and privacy policies.
+When a host invokes the MCP tools, returned vault content becomes available to that host and may enter the conversation and be processed by its configured model provider. The host and provider determine how they process and retain that data under their own terms and policies; this project cannot guarantee their practices. Local filesystem access does not imply local model processing. The optional Obsidian companion passes a selected passage to Codex in a deep link for preview; the user must confirm before the preview is sent to the conversation. The plugin does not independently upload vault files to a separate plugin-operated server or create a remote vault database. Development package preparation downloads Node.js runtimes and checksums from nodejs.org; this is separate from vault access and does not send note contents.
 
 ## 5. Your responsibility
 

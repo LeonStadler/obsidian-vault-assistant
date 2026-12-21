@@ -138,6 +138,22 @@ with tempfile.TemporaryDirectory(prefix='vault-multi-host-') as temporary:
             check(state(client)['status']=='ready',f'{host}_package_without_external_node_npm')
             check(not call(client,'read_text_file',{'path':str(next_vault/'new.md')}).get('isError'),f'{host}_packaged_read')
         finally: client.close()
+    # Exercise the unconfigured Claude package, including its UI resource and
+    # explicit connection, with an isolated config rather than a real host vault.
+    claude_config = directory / 'claude-empty-config'
+    claude_config.mkdir()
+    claude_package = ROOT / 'dist' / f'obsidian-vault-assistant-claude-desktop-darwin-{architecture}'
+    claude, _ = initialize(['/bin/bash', str(claude_package / 'scripts/launch-host.sh')], {**environment, 'PATH':'/usr/bin:/bin', 'VAULT_MCP_CONFIG_DIR':str(claude_config)})
+    try:
+        configure = next(tool for tool in claude.request('tools/list')['tools'] if tool['name'] == 'configure_vault')
+        check(state(claude)['status'] == 'unconfigured', 'claude_fresh_status_unconfigured')
+        check(call(claude, 'configure_vault', {})['structuredContent']['status'] == 'unconfigured', 'claude_fresh_configure_returns')
+        resource = claude.request('resources/read', {'uri':configure['_meta']['ui']['resourceUri']})
+        check(bool(resource['contents'][0].get('text')), 'claude_setup_resource_loads')
+        selection = call(claude, 'choose_vault', {'vaultPath':str(vault)})['structuredContent']['selection']
+        connected = call(claude, 'connect_vault', {'selectionId':selection['selectionId'], 'excludePaths':['.git']})
+        check(connected['structuredContent']['status'] == 'ready', 'claude_fresh_connection_succeeds')
+    finally: claude.close()
     # The CLI uses exactly the same config store and validators as MCP setup.
     package=ROOT/'dist'/f'obsidian-vault-assistant-generic-darwin-{architecture}'
     before=json.loads((config/'.vault-config.json').read_text())

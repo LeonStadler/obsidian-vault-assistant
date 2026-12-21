@@ -1,6 +1,6 @@
 import { App } from '@modelcontextprotocol/ext-apps';
 import { createHostAdapter } from '../hosts/adapter.ts';
-export const app = new App({ name: 'obsidian-vault-assistant', version: '0.16.0' });
+export const app = new App({ name: 'obsidian-vault-assistant', version: '0.16.1' });
 export const hostAdapter = createHostAdapter(app);
 export const session = {
 currentState: null,
