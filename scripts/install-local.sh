@@ -12,6 +12,13 @@ marketplace_dir="$HOME/.agents/plugins"
 marketplace_file="$marketplace_dir/marketplace.json"
 repo_dir="$(cd "$(dirname "$0")/.." && pwd)"
 
+for runtime_bundle in "$repo_dir/scripts/vault-mcp-server.bundle.mjs" "$repo_dir/scripts/filesystem-server.bundle.mjs"; do
+  if [ ! -f "$runtime_bundle" ]; then
+    printf 'Missing packaged runtime: %s. Build the plugin package before installing it locally.\n' "$runtime_bundle" >&2
+    exit 70
+  fi
+done
+
 if ! command -v node >/dev/null 2>&1; then
   printf 'Node.js 18 or later was not found in PATH. Install Node.js to run the plugin. npm is not required.\n' >&2
   exit 69
@@ -27,6 +34,9 @@ if [ "$repo_dir" != "$plugin_dir" ]; then
     --exclude '.vault-config.json' \
     --exclude '.mcp-server' \
     --exclude 'node_modules' \
+    --exclude '.cache' \
+    --exclude 'dist' \
+    --exclude '__pycache__' \
     "$repo_dir/" \
     "$plugin_dir/"
 fi
@@ -43,13 +53,6 @@ if [ -f "$plugin_dir/.vault-path" ]; then
   vault_path="$(tr -d '\n' < "$plugin_dir/.vault-path")"
 fi
 
-for runtime_bundle in "$plugin_dir/scripts/vault-mcp-server.bundle.mjs" "$plugin_dir/scripts/filesystem-server.bundle.mjs"; do
-  if [ ! -f "$runtime_bundle" ]; then
-    printf 'Missing packaged runtime: %s. Build the plugin package before installing it locally.\n' "$runtime_bundle" >&2
-    exit 70
-  fi
-done
-
 MARKETPLACE_FILE="$marketplace_file" PLUGIN_INSTALL_PATH="$plugin_dir" python3 - <<'PY'
 import json
 import os
@@ -60,7 +63,7 @@ entry = {
     "name": "obsidian-vault-assistant",
     "source": {
         "source": "local",
-        "path": os.environ["PLUGIN_INSTALL_PATH"],
+        "path": "./" + os.path.relpath(os.environ["PLUGIN_INSTALL_PATH"], Path.home()),
     },
     "policy": {
         "installation": "AVAILABLE",

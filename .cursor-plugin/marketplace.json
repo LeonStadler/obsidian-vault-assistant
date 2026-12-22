@@ -1,0 +1,14 @@
+{
+  "name": "obsidian-vault-assistant-marketplace",
+  "owner": {
+    "name": "Leon Stadler"
+  },
+  "plugins": [
+    {
+      "name": "obsidian-vault-assistant",
+      "source": ".",
+      "description": "Obsidian Vault Assistant",
+      "version": "0.18.0"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "hooks": {
+    "beforeSubmitPrompt": [
+      {
+        "command": "/bin/sh \"${CURSOR_PLUGIN_ROOT}/hooks/run.sh\" cursor start",
+        "timeout": 30
+      }
+    ],
+    "stop": [
+      {
+        "command": "/bin/sh \"${CURSOR_PLUGIN_ROOT}/hooks/run.sh\" cursor stop",
+        "timeout": 30,
+        "loop_limit": 1
+      }
+    ]
+  }
+}
