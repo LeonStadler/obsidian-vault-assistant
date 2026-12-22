@@ -1,8 +1,40 @@
 # Changelog
 
+## 0.18.0 — 2026-12-22
+
+### Features
+
+- 2026-12-22 — `hooks/`, `.codex-plugin/plugin.json`, `plugin.json`, `.claude-plugin/plugin.json` und `.cursor-plugin/plugin.json`: Dokumentationserinnerung als mitgelieferten Host-Hook registrieren. Die Host-Vertrauensregeln bleiben wirksam.
+- 2026-12-22 — `hosts/hermes/plugin.yaml` und `hosts/hermes/__init__.py`: native Hermes-Registrierung für Skills und den Prüfpunkt vor Abschluss ergänzen.
+- 2026-12-22 — `scripts/build-host-packages.mjs` und `scripts/check-packages.mjs`: Grok-Agents-Window-, Grok-Terminal- und Hermes-Testpakete sowie Prüfung der Hook-Manifeste ergänzen.
+
+### Docs
+
+- 2026-12-22 — `docs/documentation-hook.md`, `README.md` und `INSTALL.md`: Installation und Grenzen der nativen Hooks beschreiben.
+
+### Chores
+
+- 2026-12-22 — `scripts/test-multi-host.py` und `scripts/install-local.sh`: zusätzliche Paketstarts prüfen und Build-Caches bei der lokalen Installation auslassen.
+- 2026-12-22 — `scripts/test-documentation-hook.py`: Host-Ereignisse und Manifest-Befehle mit temporären Git-Projekten sowie Hermes-Registrierung prüfen. Frühere projektspezifische Installationsskripte durch Plugin-Hooks ersetzen.
+
+## 0.17.0 — 2026-12-22
+
+### Features
+
+- 2026-12-22 — `scripts/documentation-hook/hook.py`, `manage.py` und `rules.json`: optionalen Codex-Dokumentations-Hook pro Git-Projekt einrichten und deaktivieren; relevante Änderungen mit Ausgangsaufnahme vergleichen und einmalig an den bestehenden Dokumentations-Skill erinnern.
+- 2026-12-22 — `scripts/build-host-packages.mjs`: optionale Einrichtung in lokale Host-Pakete aufnehmen, ohne Hooks automatisch zu aktivieren.
+
+### Docs
+
+- 2026-12-22 — `docs/documentation-hook.md`, `README.md`, `INSTALL.md` und `docs/host-compatibility.md`: Einrichtung, Vertrauensprüfung, Auslöser und Grenzen dokumentieren.
+
+### Chores
+
+- 2026-12-22 — `scripts/test-documentation-hook.py` und `package.json`: Integrationstest mit temporärem Git-Projekt ergänzen und Version auf `0.17.0` synchronisieren. `package-lock.json`, `plugin.json`, `.codex-plugin/plugin.json`, `ui/controllers/runtime.js` und UI-Bundle erhalten dieselbe Version.
+
 ## Unreleased — 2026-10-13
 
-Target: `0.18.0` after successful real-host acceptance. Manifest versions remain at the saved `0.16.0` baseline until that acceptance is complete. The user has authorized a PR and merge workflow; publication/release remains separate.
+Target: `0.18.0` after successful real-host acceptance. Manifest version `0.16.1` contains the local installer preflight fix; the multi-host refactor is still unpublished. Publication/release remains separate.
 
 ### Features
 
@@ -27,6 +59,7 @@ Target: `0.18.0` after successful real-host acceptance. Manifest versions remain
 ### Docs
 
 - `README.md`, `INSTALL.md`, `mcp.example.json`, `docs/architecture.md`, and `docs/host-compatibility.md`: describe shared storage, host packages, installation paths, recovery, development, and distinct protocol/package/live-host acceptance states.
+- 2026-10-29 — `README.md` and `INSTALL.md`: clarify per-host install, update, reload, and uninstall paths, separate currently local test packages from marketplace distribution, describe Skills as explicit commands, and document why Vault access does not need lifecycle hooks.
 - All existing `skills/*/SKILL.md` files and `skills/vault-setup/references/host-support.md`: retain context/enrichment/documentation workflows and centralize setup guidance for MCP-App and tool-only hosts.
 
 ### Host-Abnahme — 2026-10-13
@@ -35,6 +68,21 @@ Target: `0.18.0` after successful real-host acceptance. Manifest versions remain
 - `docs/host-compatibility.md`: record the latest Claude setup timeout, the unimported corrected Cursor package, and the untested Codex branch build.
 
 Real OpenAI host parity, complete Cursor/Claude UI acceptance, Intel execution and public signing/notarization remain open. Successful automated checks do not mark those gates complete.
+
+## 0.16.1 — 2026-10-29
+
+### Fixes
+
+- `scripts/install-local.sh`: validate both bundled MCP runtime files in the source checkout before `rsync --delete` can replace an existing local installation.
+
+### Chores
+
+- `scripts/test-multi-host.py`: add a regression check proving an incomplete source package leaves the installed plugin and marketplace registration untouched.
+- `package.json`, `package-lock.json`, `plugin.json`, `.codex-plugin/plugin.json`, `ui/controllers/runtime.js`, and `ui/vault-setup.bundle.html`: synchronize the local bugfix build to `0.16.1`; the multi-host `0.18.0` target remains gated on host acceptance.
+
+### Docs
+
+- `README.md` and `docs/host-compatibility.md`: clarify the local `0.16.1` bugfix build and keep `0.18.0` gated on real-host acceptance.
 
 ## 0.16.0 — 2026-10-12
 

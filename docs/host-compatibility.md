@@ -1,6 +1,6 @@
 # Host-Kompatibilität und Abnahme
 
-Stand: 2026-10-13. Die Multi-Host-Erweiterung ist ein Entwicklungsstand auf `feature/multi-host-plugin`; die Manifestversion bleibt bis zur vollständigen Abnahme `0.16.0`. Zielversion ist `0.18.0`.
+Stand: 2026-10-29. Die Multi-Host-Erweiterung ist ein unveröffentlichter Entwicklungsstand; die Plugin-Manifeste stehen lokal auf `0.18.0`. Die Freigabe von `0.18.0` erfordert die vollständige Host-Abnahme.
 
 | Host | Paket | Technische Prüfung | Echte Host-Abnahme |
 | --- | --- | --- | --- |
@@ -8,6 +8,8 @@ Stand: 2026-10-13. Die Multi-Host-Erweiterung ist ein Entwicklungsstand auf `fea
 | Cursor | Cursor-Plugin | Standard-MCP-App-Metadaten, Skills, Paketstart und lokales Marketplace-Manifest geprüft | Offen: korrigiertes Paket wurde neu gebaut, aber nicht importiert. Cursor-UI-Steuerung lieferte `noWindowsAvailable`; ein AX-Klick ergab `AXError.invalidUIElement` |
 | Claude Desktop | `.mcpb` | Offizielles Manifest-Schema und Paketstart geprüft | Installiert und aktiviert. Der Statusaufruf lief, meldete aber `unconfigured`; `configure_vault` antwortete im echten Host auch nach vier Minuten nicht. Setup und Vault-App daher nicht abgenommen |
 | Claude Code | Claude-Plugin | Manifest, Skills, MCP-Paketstart geprüft | Offen: CLI nicht vorhanden |
+| Grok Build | Terminal-Plugin mit Claude-kompatiblen Hooks | Manifest und Hook-Vertrag lokal geprüft | Offen: Terminal und Agents Window nicht im echten Host geprüft |
+| Hermes Agent | Natives Plugin mit Python-Hook und Skills | Registrierung und Callback lokal geprüft | Offen: Hermes nicht installiert; MCP separat einzurichten |
 | Weitere MCP-Clients | Generisches Paket | MCP-Paketstart geprüft | Keine pauschale UI-Zusage |
 
 Die installierten App-Versionen wurden aus ihren Paketmetadaten gelesen: ChatGPT `26.1007.30912`, Cursor `3.24.12`, Claude `2.31226.1`. Das ist kein Funktionsnachweis.
