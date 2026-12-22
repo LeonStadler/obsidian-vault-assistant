@@ -1,6 +1,6 @@
 {
   "name": "obsidian-vault-assistant",
-  "version": "0.16.1+codex.20261012000002",
+  "version": "0.16.2+codex.20261012000002",
   "description": "Codex plugin for Obsidian vaults: browse, read, edit, search, enrich, and add notes to the active chat.",
   "author": {
     "name": "Leon Stadler",

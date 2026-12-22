@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased — 2026-12-22
+
+### Fixes
+
+- `scripts/vault-mcp-server.mjs` and `scripts/vault-mcp-server.bundle.mjs`: expose the staged Vault selection ID in the text response so Grok Build can complete an explicitly confirmed connection.
+- `scripts/test-multi-host.py`: verify that the selection ID is available in the text response.
+
+### Docs
+
+- `docs/host-compatibility.md`: record the real Grok Build setup, file read/write and embedded UI tests, remaining acceptance gaps and unsupported app-to-chat handoff, the limited Codex check, and the deferred Claude acceptance.
+
+### Chores
+
+- `package.json`, `package-lock.json`, `plugin.json`, `.codex-plugin/plugin.json`, `ui/controllers/runtime.js`, and `README.md`: bump the development version to `0.16.2`.
+
 ## Unreleased — 2026-12-21
 
 ### Docs

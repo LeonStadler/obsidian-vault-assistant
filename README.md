@@ -14,7 +14,7 @@ Obsidian's [official plugin](https://github.com/obsidianmd/obsidian-skills) prov
 
 For help or a security report, see [SECURITY.md](SECURITY.md). Development and validation instructions are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Development manifest version: `0.16.1`. The multi-host refactor is unreleased; version `0.18.0` remains the target after host acceptance.
+Development manifest version: `0.16.2`. The multi-host refactor is unreleased; version `0.18.0` remains the target after host acceptance.
 
 The existing ChatGPT/Codex desktop integration remains the reference. Cursor, Claude Desktop and Claude Code packages share the same local Vault connection. Their actual acceptance status is documented in [Host compatibility](docs/host-compatibility.md).
 

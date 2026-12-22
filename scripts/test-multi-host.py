@@ -64,7 +64,9 @@ with tempfile.TemporaryDirectory(prefix='vault-multi-host-') as temporary:
         next_vault=directory/'next-vault'
         next_vault.mkdir()
         (next_vault/'new.md').write_text('New vault')
-        selected=call(second,'choose_vault',{'vaultPath':str(next_vault)})['structuredContent']['selection']
+        selection_result=call(second,'choose_vault',{'vaultPath':str(next_vault)})
+        selected=selection_result['structuredContent']['selection']
+        check(selected['selectionId'] in smoke.extract_text(selection_result),'cursor_selection_id_available_in_text')
         check(state(first)['vaultPath']==str(vault),'explicit_path_selection_is_staged')
         connected=call(second,'connect_vault',{'selectionId':selected['selectionId'],'excludePaths':['.git']})
         check(not connected.get('isError'),'connect_second_host')

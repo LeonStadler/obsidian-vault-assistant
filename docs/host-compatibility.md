@@ -1,5 +1,11 @@
 # Host-Kompatibilität und Abnahme
 
+## Prüfung auf Apple Silicon — 2026-12-22
+
+Grok Build `3.35.11` importierte und aktivierte ein isoliertes Test-Plugin mit künstlichem Vault. Nach Korrektur der Textantwort von `choose_vault` führte der echte Host die explizite Verbindung über `connect_vault` und `get_vault_status` erfolgreich aus. Der Host zeigte sieben Skills sowie zunächst 13 und nach Verbindung 27 MCP-Werkzeuge an. Ein erneuter Test im echten Host las die künstliche Testnotiz mit `read_text_file`, änderte sie mit `edit_file` und las die Änderung wieder aus. `open_vault_context` zeigte die eingebettete Oberfläche; die Testnotiz ließ sich öffnen, als Markdown-Vorschau anzeigen, bearbeiten und ausdrücklich speichern. Die gespeicherte Datei wurde anschließend lokal überprüft. Die direkte Kontextübergabe aus der MCP-App wird vom Host als nicht unterstützt angezeigt. Nativer Ordnerdialog, Abbruch, Neustart, Ausschlüsse, gemeinsame Host-Nutzung, Konflikte und weitere UI-Aspekte bleiben offen; eine vollständige Abnahme ist damit nicht erteilt. Das isolierte Test-Plugin wurde deinstalliert; die temporäre Marketplace-Quelle war nach ihrer Entfernung nicht mehr sichtbar.
+
+Die installierte Codex-Version `0.16.1` beantwortete einen echten Statusaufruf mit `ready` und einen Aufruf zum Öffnen des Vault-Browsers mit `appMode: browser`. Die Anzeige und weitere Interaktionen konnten wegen verweigerter Computersteuerung nicht geprüft werden; der geänderte Branch wurde nicht in Codex abgenommen. Claude wurde auf Wunsch nicht installiert oder getestet.
+
 ## Erneute Prüfung — 2026-12-21
 
 Auf Apple Silicon wurden alle zehn macOS-Testpakete gebaut und ihre Metadaten und MCPB-Schemas geprüft. 84 MCP-Smoke-, 37 Multi-Host- und 20 UI-Bridge-Prüfungen bestanden mit isolierten künstlichen Daten. Die UI-Bridge simuliert den Host; die Paketstarts verwenden echte MCP-Prozesse. Die vorbereiteten Runtime-Archive wurden mit den erneut von nodejs.org abgerufenen offiziellen Prüfsummen abgeglichen.
@@ -10,11 +16,13 @@ Die Computersteuerung verweigerte erneut den Zugriff auf die laufende ChatGPT-/C
 
 Ein isolierter Test startete das gebaute Claude-Desktop-Paket mit leerer Konfiguration und einem künstlichen Vault: `get_vault_status` und `configure_vault` lieferten `unconfigured`, die referenzierte UI-Ressource ließ sich lesen, und die explizite Verbindung des Test-Vaults ergab `ready`. Die direkten MCP-Aufrufe antworteten in diesem Lauf jeweils innerhalb weniger Millisekunden. Diese vier Prüfungen sind nun Teil der Multi-Host-Suite. Der frühere Timeout lässt sich dadurch nicht auf den MCP-Server eingrenzen; eine Ursache in der Host-Oberfläche oder damaligen Umgebung ist möglich, aber nicht bewiesen. Eine erfolgreiche echte Claude-Desktop-Abnahme ist damit nicht erbracht.
 
-## Grok Build — erneute Prüfung
+## Grok Build — frühere Prüfung, 2026-12-21
 
 Die laufende Grok-Build-Oberfläche war bei der erneuten Sichtprüfung erreichbar; der CLI meldete Version `3.35.11` auf Apple Silicon. Der Paketimport und die Plugin-Funktionen wurden in dieser App nicht ausgeführt. Der Paketstart mit isolierten Daten bleibt ein Integrationstest außerhalb der echten Host-Oberfläche und keine Host-Abnahme.
 
-Historischer Stand vom 2026-10-13: Die Multi-Host-Erweiterung wurde auf `feature/multi-host-plugin` entwickelt und ist inzwischen auf dem Stand des lokalen `origin/main` enthalten. Die Entwicklungs-Manifestversion ist `0.16.1`; Zielversion nach vollständiger Abnahme bleibt `0.18.0`.
+### Historischer Stand vom 2026-10-13
+
+Die Multi-Host-Erweiterung wurde auf `feature/multi-host-plugin` entwickelt und ist inzwischen auf dem Stand des lokalen `origin/main` enthalten. Die Entwicklungs-Manifestversion ist `0.16.1`; Zielversion nach vollständiger Abnahme bleibt `0.18.0`.
 
 | Host | Paket | Technische Prüfung | Echte Host-Abnahme |
 | --- | --- | --- | --- |

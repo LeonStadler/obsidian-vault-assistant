@@ -159,7 +159,8 @@ async function stageVaultSelection(candidate) {
       let recognized = true;
       try { recognized = (await stat(path.join(candidate, ".obsidian"))).isDirectory(); }
       catch (error) { if (error.code !== "ENOENT") throw error; recognized = false; }
-      return resultFor({ ...current, selection: { selectionId, vaultPath: candidate, recognized, ...selectedConfig }, message: "Ordner ausgewählt. Mit Verbinden bestätigen." });
+      const state = { ...current, selection: { selectionId, vaultPath: candidate, recognized, ...selectedConfig }, message: "Ordner ausgewählt. Mit Verbinden bestätigen." };
+      return { ...resultFor(state), content: [{ type: "text", text: `Ordner ausgewählt: ${JSON.stringify(candidate)}\nAuswahl-ID: ${selectionId}\nMit connect_vault ausdrücklich bestätigen.` }] };
 }
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
