@@ -32,6 +32,23 @@
 
 - 2026-12-22 — `scripts/test-documentation-hook.py` und `package.json`: Integrationstest mit temporärem Git-Projekt ergänzen und Version auf `0.17.0` synchronisieren. `package-lock.json`, `plugin.json`, `.codex-plugin/plugin.json`, `ui/controllers/runtime.js` und UI-Bundle erhalten dieselbe Version.
 
+## Unreleased — 2026-12-21
+
+### Docs
+
+- `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, and `docs/publication-readiness.md`: clarify the separate assistant and Obsidian companion, distribution and eligibility, safe contribution and vulnerability reporting, and official Obsidian skill coexistence.
+- `docs/host-compatibility.md`: record the latest isolated package and integration results and the remaining real-host and Intel acceptance limits.
+- `README.md`, `docs/host-compatibility.md`, and `docs/publication-readiness.md`: correct the Grok Build rename, describe a source-first distribution path, identify Intel as a separate optional target, and record the isolated Claude setup diagnosis and remaining live-host uncertainty.
+
+### Chores
+
+- `.github/workflows/ci.yml`: run the existing checks, package validation and synthetic-vault integration suites on macOS for pushes and pull requests.
+- `README.md`, `INSTALL.md`, and `docs/legal/privacy-policy.md`: describe the free development software, recommend a synthetic test vault, distinguish local vault access from host/provider processing, and state Apple Silicon and Intel test limits.
+- `docs/host-compatibility.md`: record the subsequent Grok Build app and version check without claiming a plugin import or live acceptance.
+- `scripts/build-host-packages.mjs` and `scripts/check-packages.mjs`: declare and validate the portable MCP schema in generated host packages.
+- `scripts/test-multi-host.py`: exercise the packaged Claude Desktop server from an empty configuration, including its setup UI resource and an explicit connection to an isolated test vault.
+- `package.json`, `package-lock.json`, `plugin.json`, `.codex-plugin/plugin.json`, and `ui/controllers/runtime.js`: bump the development version to `0.16.1`; the `0.18.0` release remains gated on host acceptance.
+
 ## Unreleased — 2026-10-13
 
 Target: `0.18.0` after successful real-host acceptance. Manifest version `0.16.1` contains the local installer preflight fix; the multi-host refactor is still unpublished. Publication/release remains separate.

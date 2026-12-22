@@ -63,7 +63,7 @@ entry = {
     "name": "obsidian-vault-assistant",
     "source": {
         "source": "local",
-        "path": os.environ["PLUGIN_INSTALL_PATH"],
+        "path": "./" + os.path.relpath(os.environ["PLUGIN_INSTALL_PATH"], Path.home()),
     },
     "policy": {
         "installation": "AVAILABLE",
