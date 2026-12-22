@@ -18,6 +18,8 @@ Notiz-Speichern vergleicht Inhalt und Dateistand nochmals unmittelbar vor dem Er
 
 ## Oberfläche und Host-Anbindungen
 
+Das App-interne Werkzeug `update_vault_preferences` nutzt dieselbe Implementierung und dasselbe Schema wie das bestehende Einstellungswerkzeug `settings.update`. So bleibt die OpenAI-Einstellungsintegration kompatibel und die MCP-App kann einen portablen Werkzeugnamen verwenden. Fehler werden als MCP-Fehler mit Textinhalt zurückgegeben, ohne strukturierte Daten gegen ein unpassendes Erfolgs-Schema zu validieren.
+
 Die gemeinsame MCP-App wird in `ui/controllers/` nach Setup, Browser, Editor, Einstellungen und Kontextübergabe gegliedert. Die Host-Anbindung in `ui/hosts/` prüft angebotene Fähigkeiten. OpenAI-Kontextübergabe nutzt weiterhin die OpenAI Message API; andere unterstützende Hosts verwenden die standardisierte MCP-App Message API. Fehlende Message-Unterstützung sperrt nur diese Aktion.
 
 Das Profil `VAULT_MCP_HOST` wählt OpenAI-, Cursor-, Claude-Desktop-, Claude-Code- oder generische Metadaten. Ohne explizites Profil bleibt OpenAI aktiv, um bestehende Installationen zu erhalten. Browser, Vorschau und Editor bleiben dieselbe Oberfläche. Theme und Schrift werden aus dem Host-Kontext übernommen.

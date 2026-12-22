@@ -74,7 +74,7 @@ function resultFor(currentState) {
 
 function errorResult(error) {
   const message = error instanceof Error ? error.message : String(error);
-  return { isError: true, content: [{ type: "text", text: message }], structuredContent: { error: message } };
+  return { isError: true, content: [{ type: "text", text: message }] };
 }
 
 async function createFilesystemClient(validated) {
@@ -191,7 +191,7 @@ async function handleTool(request) {
       } };
     }
 
-    if (name === "settings.update") {
+    if (name === "settings.update" || name === "update_vault_preferences") {
       const current = await loadConfig();
       if (!current) throw new Error("Bitte zuerst einen Vault verbinden.");
       if (current.config.revision !== expectedRevision) throw new Error("Die Vault-Einstellungen wurden inzwischen geändert. Bitte neu laden.");

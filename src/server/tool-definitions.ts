@@ -4,6 +4,14 @@ export const UI_RESOURCE_URI = "ui://obsidian-vault-assistant/vault-setup-v10.ht
 const APP_ICON = `data:image/svg+xml;base64,${Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="none"><path d="M5 3.5h10a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 15V5A1.5 1.5 0 0 1 5 3.5Z" stroke="currentColor" stroke-width="1.33"/><path d="M6.5 7h7m-7 3h7m-7 3h4" stroke="currentColor" stroke-width="1.33" stroke-linecap="round"/></svg>').toString("base64")}`;
 const MAX_HANDOFF_NOTE_CHARS = 24000;
 
+const settingsUpdateTool: Tool = {
+  name: "settings.update", title: "Vault-Einstellungen aktualisieren",
+  description: "Update Vault exclusions and app preferences for hidden files and note editing.",
+  inputSchema: { type: "object", properties: { configRevision: { type: "integer", minimum: 0 }, set: { type: "object", properties: { excludePaths: { type: "string" }, showHiddenFiles: { type: "boolean" }, allowNoteEditing: { type: "boolean" } }, additionalProperties: false, minProperties: 1 } }, required: ["set"], additionalProperties: false },
+  outputSchema: { type: "object", properties: { values: { type: "object" } }, required: ["values"], additionalProperties: false },
+  annotations: { readOnlyHint: false, openWorldHint: false },
+};
+
 export const setupTools: Tool[] = [
   {
     name: "settings.read", title: "Vault-Einstellungen lesen",
@@ -12,13 +20,8 @@ export const setupTools: Tool[] = [
     outputSchema: { type: "object", properties: { schema: { type: "object" }, values: { type: "object" }, layout: { type: "array", items: { type: "object" } } }, required: ["schema", "values"], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
-  {
-    name: "settings.update", title: "Vault-Einstellungen aktualisieren",
-    description: "Update Vault exclusions and app preferences for hidden files and note editing.",
-    inputSchema: { type: "object", properties: { configRevision: { type: "integer", minimum: 0 }, set: { type: "object", properties: { excludePaths: { type: "string" }, showHiddenFiles: { type: "boolean" }, allowNoteEditing: { type: "boolean" } }, additionalProperties: false, minProperties: 1 } }, required: ["set"], additionalProperties: false },
-    outputSchema: { type: "object", properties: { values: { type: "object" } }, required: ["values"], additionalProperties: false },
-    annotations: { readOnlyHint: false, openWorldHint: false },
-  },
+  settingsUpdateTool,
+  { ...settingsUpdateTool, name: "update_vault_preferences", _meta: { ui: { visibility: ["app"] } } },
   {
     name: "get_vault_status", title: "Vault-Verbindung prüfen",
     description: "Check the saved Vault connection without opening a UI or changing files. If status is ready, continue with Vault tools; otherwise open configure_vault.",

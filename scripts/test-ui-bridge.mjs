@@ -63,6 +63,14 @@ try {
     document.getElementById('reload-note').click();
     await waitFor(() => document.getElementById('reader-content').value.includes('Title'), 'openai: stale draft requires explicit reload');
   }
+  if (profile === 'standard') {
+    document.getElementById('toggle-settings').click();
+    const hidden = document.getElementById('settings-show-hidden');
+    hidden.click();
+    await waitFor(() => document.getElementById('settings-notice').textContent === 'Einstellung gespeichert.', 'standard: app preference update through portable tool');
+    assert.equal((await client.callTool({ name: 'get_vault_status', arguments: {} })).structuredContent.appPreferences.showHiddenFiles, hidden.checked);
+    document.getElementById('toggle-settings').click();
+  }
   document.getElementById('preview-mode').click();
   assert.equal(document.querySelector('#markdown-preview strong')?.textContent,'Bold');
   assert.equal(document.querySelector('#markdown-preview script'),null);

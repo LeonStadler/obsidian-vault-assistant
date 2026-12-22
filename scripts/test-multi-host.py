@@ -78,7 +78,8 @@ with tempfile.TemporaryDirectory(prefix='vault-multi-host-') as temporary:
         rejected=call(second,'connect_vault',{'selectionId':staged['selectionId'],'excludePaths':[]})
         check(rejected.get('isError'),'stale_folder_selection_rejected')
         check(state(second)['vaultPath']==str(next_vault),'stale_connect_preserves_connection')
-        check(call(second,'write_file',{'path':str(next_vault/'denied.md'),'content':'blocked'}).get('isError'),'write_preference_enforced_in_other_host')
+        denied=call(second,'write_file',{'path':str(next_vault/'denied.md'),'content':'blocked'})
+        check(denied.get('isError') and 'gesperrt' in smoke.extract_text(denied) and 'structuredContent' not in denied and not (next_vault/'denied.md').exists(),'write_preference_enforced_in_other_host')
     finally:
         first.close()
         second.close()

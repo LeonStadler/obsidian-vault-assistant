@@ -5,7 +5,7 @@ import { setReaderMode, updateNoteEditState } from './editor.js';
 
 export async function updateAppPreference(preference, value) {
   const previousRevision = session.currentState?.configRevision;
-  const result = await app.callServerTool({ name: "settings.update", arguments: { configRevision: session.currentState?.configRevision, set: { [preference]: value } } });
+  const result = await app.callServerTool({ name: "update_vault_preferences", arguments: { configRevision: session.currentState?.configRevision, set: { [preference]: value } } });
   if (result.isError) throw new Error(resultText(result) || "Die Einstellung konnte nicht gespeichert werden.");
   const fresh = await app.callServerTool({ name: "get_vault_status", arguments: {} });
   if (fresh.isError) throw new Error(resultText(fresh));

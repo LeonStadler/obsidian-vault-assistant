@@ -7,8 +7,12 @@
 - `scripts/vault-mcp-server.mjs` and `scripts/vault-mcp-server.bundle.mjs`: expose the staged Vault selection ID in the text response so Grok Build can complete an explicitly confirmed connection.
 - `scripts/test-multi-host.py`: verify that the selection ID is available in the text response.
 
+- `src/server/tool-definitions.ts`, `scripts/vault-mcp-server.mjs`, `scripts/vault-mcp-server.bundle.mjs`, `ui/controllers/settings.js`, and `ui/vault-setup.bundle.html`: expose a shared app preference tool with a portable name while preserving the existing settings contract, and return schema-compatible MCP errors with the original message.
+- `scripts/test-ui-bridge.mjs` and `scripts/test-multi-host.py`: cover app preference updates and denied writes without incompatible structured error data.
+
 ### Docs
 
+- `docs/architecture.md`: describe the shared preference tool and MCP error behavior.
 - `docs/host-compatibility.md`: record the real Grok Build setup, file read/write and embedded UI tests, remaining acceptance gaps and unsupported app-to-chat handoff, the limited Codex check, and the deferred Claude acceptance.
 
 ### Chores
