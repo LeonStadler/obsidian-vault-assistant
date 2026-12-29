@@ -14,7 +14,7 @@ Obsidian's [official plugin](https://github.com/obsidianmd/obsidian-skills) prov
 
 For help or a security report, see [SECURITY.md](SECURITY.md). Development and validation instructions are in [CONTRIBUTING.md](CONTRIBUTING.md).
 
-Development manifest version: `0.16.1`. The multi-host refactor is unreleased; version `0.18.0` remains the target after host acceptance.
+Development manifest version: `0.18.0`. Real-host acceptance remains open.
 
 The existing ChatGPT/Codex desktop integration remains the reference. Cursor, Claude Desktop and Claude Code packages share the same local Vault connection. Their actual acceptance status is documented in [Host compatibility](docs/host-compatibility.md).
 
@@ -63,9 +63,11 @@ This project is independent software and is not affiliated with, endorsed by, or
 
 ## Installation
 
-See [INSTALL.md](INSTALL.md) for host-specific packages and local development. The generated macOS packages include their Node runtime; a source checkout still requires a development runtime. The existing Marketplace baseline is separate from these unpublished test packages.
+See [INSTALL.md](INSTALL.md) for host-specific install, update, and removal steps. The generated macOS packages include their Node runtime; a source checkout still requires a development runtime. Codex, Cursor, and Claude each manage plugin updates through their own marketplace or local-plugin workflow; these locally built packages are not published in those marketplaces yet.
 
 Setup stages the selected folder and connects only after explicit confirmation. Cancellation and errors preserve the current connection. Updates preserve the shared configuration.
+
+The repeatable workflows are provided as Skills/Commands (for example, connect the Vault, search knowledge, or enrich a note). The coding-host plugins include documentation hooks that remind the agent to review project notes after significant changes. Vault reads and writes remain tied to the task and existing permissions. See [documentation hook](docs/documentation-hook.md).
 
 Das optionale Obsidian-Plugin in `obsidian-plugin/` ergänzt die Befehle **Obsidian-Notiz an aktuellen Codex-Chat senden** und **Textauswahl an aktuellen Codex-Chat senden**. Baue es mit `npm run build:obsidian`. Kopiere danach `obsidian-plugin/manifest.json` und `obsidian-plugin/main.js` nach `<Vault>/.obsidian/plugins/obsidian-codex-bridge/` und aktiviere es in Obsidian. Die Befehle öffnen die Codex-Übergabeansicht. Prüfe dort Notiz oder Auswahl und klicke **In aktuellen Chat senden**, bevor der Inhalt übermittelt wird. Notizpfade werden über den vorhandenen Vault-MCP-Zugriff, die Ausschlüsse und Symlink-Prüfungen gelesen. Die Übergabe ist auf 6.000 Zeichen für Auswahlen und 24.000 Zeichen für Notizen begrenzt. Die bestehenden Vault-Skills führen weiterhin die gezielte Suche, Anreicherung und Schreibvorgänge aus.
 

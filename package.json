@@ -1,6 +1,6 @@
 {
   "name": "obsidian-vault-assistant",
-  "version": "0.16.1",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,8 @@
     "build:packages": "node scripts/build-host-packages.mjs",
     "check:packages": "node scripts/check-packages.mjs",
     "test:multi-host": "python3 scripts/test-multi-host.py",
-    "test:ui": "node scripts/test-ui-bridge.mjs"
+    "test:ui": "node scripts/test-ui-bridge.mjs",
+    "test:documentation-hook": "python3 scripts/test-documentation-hook.py"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "1.7.5",

@@ -6,6 +6,7 @@ import importlib.util
 import json
 import os
 import platform
+import shutil
 import tempfile
 import subprocess
 
@@ -129,8 +130,22 @@ with tempfile.TemporaryDirectory(prefix='vault-multi-host-') as temporary:
     try: check(state(recovered)['status']=='ready','abandoned_lock_recovered')
     finally: recovered.close()
 
+    incomplete_repo=directory/'incomplete-repo'
+    (incomplete_repo/'scripts').mkdir(parents=True)
+    shutil.copy2(ROOT/'scripts/install-local.sh',incomplete_repo/'scripts/install-local.sh')
+    installer_home=directory/'installer-home'
+    installed_plugin=installer_home/'.codex/plugins/obsidian-vault-assistant'
+    installed_plugin.mkdir(parents=True)
+    sentinel=installed_plugin/'existing-install.txt'
+    sentinel.write_text('preserve existing install')
+    installer_env={**os.environ,'HOME':str(installer_home),'CODEX_HOME':str(installer_home/'.codex')}
+    installer_env.pop('VAULT_MCP_CONFIG_DIR',None)
+    installer_result=subprocess.run(['/bin/bash',str(incomplete_repo/'scripts/install-local.sh')],env=installer_env,capture_output=True,text=True)
+    marketplace=installer_home/'.agents/plugins/marketplace.json'
+    check(installer_result.returncode==70 and sentinel.read_text()=='preserve existing install' and not marketplace.exists(),'installer_preflights_runtime_before_replacing_install')
+
     architecture='arm64' if platform.machine()=='arm64' else 'x64'
-    for host in ['openai','cursor','claude-desktop','claude-code','generic']:
+    for host in ['openai','cursor','claude-desktop','claude-code','grok','grok-terminal','hermes','generic']:
         package=ROOT/'dist'/f'obsidian-vault-assistant-{host}-darwin-{architecture}'
         env={**environment,'PATH':'/usr/bin:/bin'}
         client,_=initialize(['/bin/bash',str(package/'scripts/launch-host.sh')],env)

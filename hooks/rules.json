@@ -1,0 +1,54 @@
+{
+  "Skills": [
+    "skills/*.md",
+    ".claude/skills/*.md",
+    ".cursor/skills/*.md"
+  ],
+  "Schnittstellen": [
+    "src/server/*",
+    "src/hosts/*",
+    "**/api/*",
+    "api/*",
+    "**/mcp/*",
+    "mcp/*",
+    "mcp.json",
+    ".mcp.json",
+    "scripts/vault-mcp-server.mjs"
+  ],
+  "Einstellungen und Berechtigungen": [
+    "src/core/config-store.ts",
+    "src/core/validation.ts",
+    "src/core/scope.ts",
+    "src/core/notes.ts",
+    "src/core/lock.ts",
+    "ui/controllers/settings.js",
+    "**/settings/*",
+    "config/*"
+  ],
+  "Installation und Updates": [
+    "scripts/install*",
+    "scripts/build-host-packages.mjs",
+    "scripts/prepare-runtime.mjs",
+    "install/*",
+    "scripts/update*",
+    "hooks/*",
+    "hosts/*"
+  ],
+  "Projektmetadaten": [
+    "package.json",
+    "plugin.json",
+    ".codex-plugin/plugin.json",
+    ".claude-plugin/plugin.json",
+    ".cursor-plugin/plugin.json",
+    "pyproject.toml",
+    "VERSION",
+    ".cursor-plugin/marketplace.json",
+    "hosts/*/plugin.yaml"
+  ],
+  "Architektur": [
+    "docs/architecture*",
+    "src/core/types.ts",
+    "docs/adr/*",
+    "docs/decisions/*"
+  ]
+}
